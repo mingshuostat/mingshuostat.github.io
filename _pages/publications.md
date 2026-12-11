@@ -30,6 +30,8 @@ author_profile: true
 
 1. **Liu, M.\***, Zhu, Q.\*, Liao, J., Tian, L., and Zhou, D. (2026). *Graph-Based Testing of Conditional Mean Independence with Applications to Large Language Model Evaluation*. [\[arxiv\]](https://arxiv.org/abs/2611.01773)
 
+1. **Liu, M.\***, Peng, X.\*, Wang, T.\*, Wang, X.\*, Zhuang, X., Lei, L., and Tian, L. (2026). *SEEK-MATH: Engineering Long-Term Mathematical Research with Humans and AI*. [\[arxiv\]](https://arxiv.org/abs/2612.16233)
+
 ---
 
 ## Software
