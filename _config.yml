@@ -20,7 +20,7 @@ repository: "mingshuostat/mingshuostat.github.io"
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
-  avatar    : "profile.png"
+  avatar    : "profile-2026-12.png"
   name      : "Mingshuo Liu/刘明硕"
   pronouns  : "he/him/his"
   bio       : "Email: mshliu at ucdavis.edu"
