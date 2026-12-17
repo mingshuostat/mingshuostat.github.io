@@ -13,7 +13,7 @@ author_profile: true
 
 1. Kang, Y., **Liu, M.**, Yi, B., Lyu, J., Zhang, Z., Zhou, D., and Li, Y. *Single Index Bandits: Generalized Linear Contextual Bandits with Unknown Reward Functions.* ICLR 2026 (accepted). [\[arxiv\]](https://arxiv.org/abs/2506.12751)
 
-1. Cai, Z.\*, Fei, W.\*, **Liu, M.\***, and Zhou, D.\*. *MATES: Multi-view Aggregated Two-Sample Test*. To appear: *Journal of the American Statistical Association, 2026+.*
+1. Cai, Z.\*, Fei, W.\*, **Liu, M.\***, and Zhou, D.\*. *MATES: Multi-view Aggregated Two-Sample Test*. *Journal of the American Statistical Association*, 2026. [\[Journal\]](https://www.tandfonline.com/doi/full/10.1080/01621459.2026.2776109)
 
 ## Preprints
 <small>\* Contributed equally or listed in alphabetical order</small>
