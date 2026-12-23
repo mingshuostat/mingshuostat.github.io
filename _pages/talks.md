@@ -22,5 +22,5 @@ author_profile: true
 - **Adaptive Two-Sample Test Using Graph-based Method**  
   - Joint Statistical Meetings (JSM), Nashville, TN — *Aug 2025*
 
-- **A Hypothesis Test for Independent Component Models under the High-Dimensional Regime**  
+- **A Goodness-of-Fit Test for Independent Component Models in High Dimensions**  
   - Joint Statistical Meetings (JSM), Boston, MA — *Aug 2026*

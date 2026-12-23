@@ -43,3 +43,7 @@ author_profile: true
 
 - **R package:** [*MATES*](https://cran.r-project.org/web/packages/MATES/index.html).  
   Developed for implementing the Multi-view Aggregated Two-Sample (MATES) test for testing equality of two multivariate distributions.
+
+- **Research software:** [*SEEK*](https://github.com/EulerVertex-opensource/SEEK). An open-source framework for long-term mathematical research by humans and AI agents.
+
+- **Research project:** [*RH Translation*](https://github.com/EulerVertex-opensource/SEEK-Riemann-Hypothesis). A SEEK-MATH project translating a Lean formalization into a natural-language exposition.
