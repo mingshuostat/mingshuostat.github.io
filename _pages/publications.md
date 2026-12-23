@@ -32,6 +32,8 @@ author_profile: true
 
 1. **Liu, M.\***, Peng, X.\*, Wang, T.\*, Wang, X.\*, Zhuang, X., Lei, L., and Tian, L. (2026). *SEEK-MATH: Engineering Long-Term Mathematical Research with Humans and AI*. [\[arxiv\]](https://arxiv.org/abs/2612.16233) [\[Github\]](https://github.com/EulerVertex-opensource/SEEK)
 
+1. Lyu, L.\*, Xie, J.\*, Han, Z., **Liu, M.**, Li, S., and Zhou, D. (2026). *GOAL: Cost-aware Generated-Output Acquisition with Local Gating for M-Estimation*. [\[arxiv\]](https://arxiv.org/abs/2612.34394)
+
 ---
 
 ## Software
