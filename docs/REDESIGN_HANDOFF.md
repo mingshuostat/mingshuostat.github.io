@@ -39,6 +39,7 @@ that makes git slow at times.
 
 Differences from the specification:
 
+- At the owner's request, the Chinese name was removed and the portrait is a circle.
 - No publication filters or graph statistics (both optional).
 - The headline uses a typographic apostrophe; the words are exact.
 - The gallery is one sequence, not three groups, because six photos made uneven groups.

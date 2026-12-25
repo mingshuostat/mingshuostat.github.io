@@ -10,8 +10,6 @@
   --rule-strong: #b9bbb4;
   --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, sans-serif;
-  --font-chinese:
-    'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', SimSun, serif;
   --page: 1104px;
   --gutter: clamp(20px, 3.4vw, 40px);
   --section: clamp(40px, 5.6vw, 72px);

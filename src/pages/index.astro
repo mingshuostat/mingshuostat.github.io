@@ -12,7 +12,7 @@ import { homeTeaser } from '../data/photos';
 <BaseLayout>
   <section class="wrap intro">
     <div>
-      <h1>{site.name} <span lang="zh-Hans">{site.chineseName}</span></h1>
+      <h1>{site.name}</h1>
       <p class="roles">
         {
           affiliations.map(({ role, org, url }) => (
@@ -33,16 +33,17 @@ import { homeTeaser } from '../data/photos';
         }
       </ul>
     </div>
-    <Image
-      class="portrait"
-      src={portrait}
-      alt="Portrait of Mingshuo Liu"
-      widths={[240, 480, 720]}
-      sizes="(min-width: 720px) 222px, 150px"
-      quality={85}
-      loading="eager"
-      fetchpriority="high"
-    />
+    <div class="portrait">
+      <Image
+        src={portrait}
+        alt="Portrait of Mingshuo Liu"
+        widths={[240, 480, 720]}
+        sizes="(min-width: 720px) 224px, 136px"
+        quality={85}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
   </section>
 
   <section class="wrap" aria-labelledby="vision">
@@ -156,16 +157,6 @@ import { homeTeaser } from '../data/photos';
     letter-spacing: -0.022em;
   }
 
-  .intro h1 span {
-    margin-left: 0.18em;
-    color: var(--muted);
-    font-family: var(--font-chinese);
-    font-size: 0.46em;
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-  }
-
   .roles {
     margin-top: 18px;
   }
@@ -184,19 +175,32 @@ import { homeTeaser } from '../data/photos';
   }
 
   .portrait {
-    width: 150px;
-    border-radius: 3px;
+    width: 136px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #e3eaee;
+    isolation: isolate;
     order: -1;
+  }
+
+  /* Multiply lets the soft tint show through the photo's white backdrop. */
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 4%;
+    mix-blend-mode: multiply;
   }
 
   @media (min-width: 720px) {
     .intro {
-      grid-template-columns: minmax(0, 1fr) 222px;
+      grid-template-columns: minmax(0, 1fr) 224px;
       gap: 56px;
     }
 
     .portrait {
-      width: 222px;
+      width: 224px;
       order: 0;
     }
   }

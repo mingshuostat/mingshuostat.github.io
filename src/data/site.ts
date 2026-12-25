@@ -1,7 +1,6 @@
 /** Identity, contact and navigation. Edit here; every page picks up the change. */
 export const site = {
   name: 'Mingshuo Liu',
-  chineseName: '刘明硕',
   url: 'https://mingshuostat.github.io/',
   description:
     'Mingshuo Liu is a Stanford postdoctoral scholar working on scientific knowledge graphs, higher education, and autonomous research.',
