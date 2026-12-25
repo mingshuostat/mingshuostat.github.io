@@ -1,0 +1,272 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import PhotoRow from '../components/PhotoRow.astro';
+import portrait from '../assets/portrait.jpg';
+import graph from '../assets/eulervertex-graph-global.png';
+import { affiliations, links, profileLinks, site } from '../data/site';
+import { homeTeaser } from '../data/photos';
+---
+
+<BaseLayout>
+  <section class="wrap intro">
+    <div>
+      <h1>{site.name} <span lang="zh-Hans">{site.chineseName}</span></h1>
+      <p class="roles">
+        {
+          affiliations.map(({ role, org, url }) => (
+            <span>
+              {role} <a href={url}>{org}</a>
+            </span>
+          ))
+        }
+      </p>
+      <p class="lead">{site.statement}</p>
+      <ul class="link-row">
+        {
+          profileLinks.map((link) => (
+            <li>
+              <a href={link.url}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <Image
+      class="portrait"
+      src={portrait}
+      alt="Portrait of Mingshuo Liu"
+      widths={[240, 480, 720]}
+      sizes="(min-width: 720px) 222px, 150px"
+      quality={85}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </section>
+
+  <section class="wrap" aria-labelledby="vision">
+    <div class="section vision">
+      <h2 id="vision">
+        <span>Mapping what humanity knows.</span>
+        <span class="second">Discovering what it doesn’t.</span>
+      </h2>
+      <div class="columns">
+        <p>
+          Our long-term vision is to build a knowledge graph of all science and transform it into a
+          living, self-evolving system that continuously expands the frontiers of human knowledge.
+        </p>
+        <p>
+          We envision a future in which humans and autonomous research agents build upon existing
+          knowledge, identify new scientific questions, and produce meaningful, verifiable
+          discoveries that become part of this evolving knowledge network.
+        </p>
+      </div>
+      <figure>
+        <a class="plate" href={links.knowledgeGraph}>
+          <Image
+            src={graph}
+            alt="The EulerVertex knowledge graph seen as a whole: glowing clusters of mathematical concepts labeled by subject, including Statistics, Linear and Abstract Algebra, Geometry and Topology, Computational and Applied Mathematics, and Number Theory"
+            widths={[640, 1104, 1600, 2356]}
+            sizes="(min-width: 1184px) 1104px, 94vw"
+            quality={86}
+            loading="eager"
+          />
+        </a>
+        <figcaption>
+          <span>A glimpse into the EulerVertex knowledge graph.</span>
+          <a class="arrow-link" href={links.knowledgeGraph}>Explore the graph<Arrow /></a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="building">
+    <div class="section">
+      <h2 id="building">What I’m Building</h2>
+      <div class="columns building">
+        <article>
+          <h3>EulerVertex</h3>
+          <p>
+            EulerVertex is a knowledge-driven platform for higher education. We connect scientific
+            concepts and their dependencies to help learners navigate knowledge and understand how
+            ideas build upon one another.
+          </p>
+          <p><a class="arrow-link" href={links.eulerVertex}>Visit EulerVertex<Arrow /></a></p>
+        </article>
+        <article>
+          <h3>Autonomous Scientific Research</h3>
+          <p>
+            My research explores how humans and AI agents can conduct sustained, verifiable, and
+            cumulative scientific research, building upon existing knowledge to formulate new
+            questions and develop meaningful scientific results.
+          </p>
+          <p>
+            <a class="arrow-link" href="/research/#autonomous-research"
+              >Explore my research<Arrow /></a
+            >
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="background">
+    <div class="section split">
+      <h2 id="background">Background</h2>
+      <p class="prose">
+        I am a Postdoctoral Scholar at Stanford University, working with Professor{' '}
+        <a href={links.luTian}>Lu Tian</a>. I received my Ph.D. in Statistics from the University of
+        California, Davis in 2026, advised by Professors <a href={links.haoChen}>Hao Chen</a> and{
+          ' '
+        }
+        <a href={links.milesLopes}>Miles E. Lopes</a>, and my B.S. in Statistics from Southern
+        University of Science and Technology in 2021.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="lens">
+    <div class="section">
+      <div class="split">
+        <h2 id="lens">Follow My Lens</h2>
+        <p class="prose">
+          Outside of research, I enjoy photography, sports, and looking up at the night sky.
+        </p>
+      </div>
+      <div class="teaser"><PhotoRow photos={homeTeaser} href="/photograph/" /></div>
+      <p class="after">
+        <a class="arrow-link" href="/photograph/">Follow My Lens<Arrow /></a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    align-items: start;
+    gap: 28px;
+    padding-block: clamp(36px, 5.4vw, 68px) var(--section);
+  }
+
+  .intro h1 {
+    font-size: clamp(2.5rem, 1.9rem + 2.4vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.022em;
+  }
+
+  .intro h1 span {
+    margin-left: 0.18em;
+    color: var(--muted);
+    font-family: var(--font-chinese);
+    font-size: 0.46em;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .roles {
+    margin-top: 18px;
+  }
+
+  .roles span {
+    display: block;
+  }
+
+  .intro .lead {
+    max-width: 25em;
+    margin-top: 24px;
+  }
+
+  .intro .link-row {
+    font-size: 0.94rem;
+  }
+
+  .portrait {
+    width: 150px;
+    border-radius: 3px;
+    order: -1;
+  }
+
+  @media (min-width: 720px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr) 222px;
+      gap: 56px;
+    }
+
+    .portrait {
+      width: 222px;
+      order: 0;
+    }
+  }
+
+  .vision h2 {
+    font-size: clamp(2rem, 1.15rem + 3.7vw, 3.5rem);
+    font-weight: 420;
+    line-height: 1.12;
+    letter-spacing: -0.024em;
+  }
+
+  .vision h2 span {
+    display: block;
+  }
+
+  .second {
+    color: var(--accent);
+  }
+
+  .columns {
+    display: grid;
+    gap: 1em;
+    margin-top: 28px;
+  }
+
+  .columns p {
+    max-width: 62ch;
+  }
+
+  .columns > p + p {
+    margin-top: 0;
+  }
+
+  @media (min-width: 800px) {
+    .columns {
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+    }
+  }
+
+  figure {
+    margin-top: 40px;
+  }
+
+  .building {
+    gap: 36px;
+  }
+
+  @media (min-width: 800px) {
+    .building {
+      gap: 56px;
+    }
+  }
+
+  .building p {
+    margin-top: 10px;
+  }
+
+  .teaser {
+    margin-top: 32px;
+  }
+
+  /* On phones: the wide photo first, then the two upright ones side by side. */
+  @media (max-width: 699px) {
+    .teaser :global(a.portrait) {
+      order: 1;
+    }
+  }
+
+  .after {
+    margin-top: 18px;
+  }
+</style>

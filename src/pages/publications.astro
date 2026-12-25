@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationList from '../components/PublicationList.astro';
+import { publications, software } from '../data/publications';
+
+const published = publications.filter((paper) => paper.status !== 'preprint');
+const preprints = publications.filter((paper) => paper.status === 'preprint');
+---
+
+<BaseLayout
+  title="Publications"
+  description="Publications, preprints, software, and research projects by Mingshuo Liu."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Publications</h1>
+      <p class="muted note">* Contributed equally or listed in alphabetical order</p>
+    </header>
+
+    <section class="section split" id="published">
+      <h2>Published &amp; Accepted</h2>
+      <PublicationList items={published} />
+    </section>
+
+    <section class="section split" id="preprints">
+      <h2>Preprints</h2>
+      <PublicationList items={preprints} />
+    </section>
+
+    <section class="section split" id="software">
+      <h2>Software &amp; Research Projects</h2>
+      <ul class="plain-list software" role="list">
+        {
+          software.map((item) => (
+            <li>
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+              <p class="meta">
+                <span>{item.kind}</span>
+                <a href={item.link.url} aria-label={`${item.link.label}: ${item.name}`}>
+                  {item.link.label}
+                </a>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .note {
+    margin-top: 16px;
+    font-size: 0.88rem;
+  }
+
+  .software li + li {
+    margin-top: 26px;
+  }
+
+  .software h3 {
+    font-weight: 560;
+  }
+
+  .software p {
+    margin-top: 4px;
+    font-size: 0.94rem;
+  }
+
+  .software .meta {
+    display: flex;
+    gap: 18px;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+</style>

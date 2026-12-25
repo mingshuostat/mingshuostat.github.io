@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { nav } from '../data/site';
+---
+
+<BaseLayout title="Page not found" noindex>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Page not found</h1>
+      <p class="lead">This address doesn't lead anywhere on the site. It may have moved.</p>
+      <ul class="link-row">
+        <li><a href="/">Home</a></li>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+  </div>
+</BaseLayout>

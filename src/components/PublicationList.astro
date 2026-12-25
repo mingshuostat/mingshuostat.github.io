@@ -1,0 +1,76 @@
+---
+import type { Publication } from '../data/publications';
+
+interface Props {
+  items: Publication[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="plain-list" role="list">
+  {
+    items.map((paper) => (
+      <li id={paper.id}>
+        <h3>{paper.title}</h3>
+        <p class="authors">
+          {paper.authors.map((author, i) => (
+            <Fragment>
+              {i > 0 && (i === paper.authors.length - 1 ? (i > 1 ? ', and ' : ' and ') : ', ')}
+              <span class:list={{ owner: author.isOwner }}>
+                {author.name}
+                {author.marker}
+              </span>
+            </Fragment>
+          ))}
+        </p>
+        <p class="meta">
+          <span>
+            {paper.venue ? <cite>{paper.venue}</cite> : 'Preprint'}
+            {paper.year && `, ${paper.year}`}
+            {paper.note && (paper.year ? ` (${paper.note})` : `, ${paper.note}`)}
+          </span>
+          {paper.links.map((link) => (
+            <a href={link.url} aria-label={`${link.label}: ${paper.title}`}>
+              {link.label}
+            </a>
+          ))}
+        </p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  li + li {
+    margin-top: 30px;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 560;
+    text-wrap: pretty;
+  }
+
+  .authors {
+    margin-top: 6px;
+    font-size: 0.94rem;
+  }
+
+  .authors span {
+    white-space: nowrap;
+  }
+
+  .owner {
+    font-weight: 640;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 18px;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+</style>

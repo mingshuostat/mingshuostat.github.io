@@ -1,0 +1,175 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import detail from '../assets/eulervertex-graph-detail.png';
+import { links } from '../data/site';
+import { publications } from '../data/publications';
+
+const selected = ['conditional-mean-independence', 'mates', 'robust-max'].map((id) =>
+  publications.find((paper) => paper.id === id)!,
+);
+---
+
+<BaseLayout
+  title="Research"
+  description="Mingshuo Liu's research on scientific knowledge graphs, autonomous research agents, AI for education, and statistics."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Research</h1>
+      <p class="lead">
+        How can scientific knowledge be represented so that both humans and intelligent systems can
+        build upon it? My work explores the structures, tools, and research practices that could
+        make scientific discovery more cumulative, verifiable, and open to <span class="nowrap"
+          >human–AI</span
+        > collaboration.
+      </p>
+    </header>
+
+    <section class="section" id="knowledge-graph">
+      <div class="split">
+        <h2>Scientific Knowledge Graph</h2>
+        <div class="prose">
+          <p>
+            Scientific knowledge consists of interconnected concepts, definitions, assumptions,
+            results, proofs, and evidence. I am interested in representing these objects and their
+            relationships in a structured knowledge network that supports learning, reasoning,
+            verification, and future discovery.
+          </p>
+          <p>
+            Our long-term goal is a knowledge graph that evolves as new, validated scientific
+            results are incorporated, while preserving the dependencies and provenance that make
+            those results understandable and trustworthy.
+          </p>
+          <p>
+            Two directions inform this goal today: EulerVertex maps educational concepts and their
+            dependencies, and SEEK represents the working objects of a research project. They are
+            related efforts, not yet one unified system.
+          </p>
+        </div>
+      </div>
+      <figure>
+        <a class="plate" href={links.knowledgeGraph}>
+          <Image
+            src={detail}
+            alt="Close view of the EulerVertex knowledge graph, where each point of light is a concept grouped by subject: Galois Theory, Advanced Linear Algebra, Lie Groups and Lie Algebras, Coding Theory, Information Theory, and others"
+            widths={[640, 1104, 1544]}
+            sizes="(min-width: 1184px) 1104px, 94vw"
+            quality={84}
+            loading="lazy"
+          />
+        </a>
+        <figcaption>
+          <span>
+            A closer view of the EulerVertex educational graph, around algebra, coding theory, and
+            information theory.
+          </span>
+          <a class="arrow-link" href={links.knowledgeGraph}>Explore the graph<Arrow /></a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section split" id="autonomous-research">
+      <h2>Autonomous Research Agents</h2>
+      <div class="prose">
+        <p>
+          I work on research systems that enable humans and AI agents to conduct long-term
+          scientific research. This includes organizing research questions and mathematical objects,
+          tracking dependencies, coordinating alternative research directions, and making results
+          easier to verify, revise, and build upon.
+        </p>
+        <h3>SEEK-MATH: Engineering Long-Term Mathematical Research with Humans and AI</h3>
+        <p>
+          SEEK-MATH is an open-source engineering pipeline for long-term mathematical research. It
+          keeps claims, definitions, assumptions, and proof attempts as separate, versioned objects
+          with explicit links between them, so that work can be checked and revised one step at a
+          time. The paper describes the system and its use in two extended projects. Broader
+          autonomous discovery across the sciences remains a long-term ambition.
+        </p>
+        <ul class="link-row">
+          <li><a class="arrow-link" href={links.seekPaper}>Read the paper<Arrow /></a></li>
+          <li><a class="arrow-link" href={links.seekRepo}>SEEK on GitHub<Arrow /></a></li>
+        </ul>
+        <h3>RH Translation</h3>
+        <p>
+          A SEEK-MATH project translating a Lean formalization into a natural-language exposition.
+          It is a work of translation and explanation, and its texts have not been refereed.
+        </p>
+        <ul class="link-row">
+          <li><a class="arrow-link" href={links.rhTranslation}>View the project<Arrow /></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section split" id="education">
+      <h2>AI for Education</h2>
+      <div class="prose">
+        <p>
+          At EulerVertex, we are exploring how structured scientific knowledge can change the way
+          people learn. By connecting concepts and their dependencies, we aim to make higher
+          education more navigable and help learners see how ideas fit together.
+        </p>
+        <ul class="link-row">
+          <li><a class="arrow-link" href={links.eulerVertex}>Visit EulerVertex<Arrow /></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section split" id="other-research">
+      <h2>Statistical Research</h2>
+      <div class="prose">
+        <p>
+          My earlier and broader research spans nonparametric inference, graph-based methods,
+          high-dimensional statistics, robust inference, and machine learning. I am also interested
+          in statistical questions arising in modern AI systems.
+        </p>
+        <ul class="papers plain-list">
+          {
+            selected.map((paper) => (
+              <li>
+                <a href={paper.links[0].url}>{paper.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="link-row">
+          <li><a class="arrow-link" href="/publications/">All publications<Arrow /></a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  figure {
+    margin-top: 40px;
+  }
+
+  h3 {
+    margin-top: 36px;
+  }
+
+  h3 + p {
+    margin-top: 10px;
+  }
+
+  .papers {
+    margin-top: 20px;
+  }
+
+  .papers li {
+    padding-block: 11px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+
+  .papers li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+</style>

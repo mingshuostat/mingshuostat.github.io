@@ -1,0 +1,206 @@
+---
+import { nav, site } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+    <button class="icon menu" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="label">Menu</span>
+      <svg
+        aria-hidden="true"
+        width="18"
+        height="18"
+        viewBox="0 0 18 18"
+        stroke="currentColor"
+        stroke-width="1.4"
+        fill="none"
+        ><path class="open" d="M2 6h14M2 12h14"></path><path class="close" d="m4 4 10 10M14 4 4 14"
+        ></path></svg
+      >
+    </button>
+    <nav id="site-nav" aria-label="Main">
+      {
+        nav.map((item) => (
+          <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <button class="icon theme" type="button" aria-label="Switch to dark theme">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="9" r="6.3" stroke="currentColor" stroke-width="1.3"></circle>
+        <path d="M9 2.7a6.3 6.3 0 0 1 0 12.6z" fill="currentColor"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 68px;
+    column-gap: 4px;
+  }
+
+  .brand {
+    margin-right: auto;
+    padding-block: 13px 7px;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.24rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+  }
+
+  nav a {
+    padding-block: 10px;
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 480;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.5em;
+    white-space: nowrap;
+  }
+
+  nav a:hover {
+    color: var(--text);
+  }
+
+  nav a[aria-current] {
+    color: var(--text);
+    text-decoration-color: var(--accent);
+  }
+
+  .icon {
+    display: none;
+    min-width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .icon:hover {
+    color: var(--text);
+  }
+
+  .theme {
+    margin-right: -13px;
+    margin-left: 12px;
+  }
+
+  :global(.js) .theme {
+    display: inline-flex;
+  }
+
+  .close,
+  .menu[aria-expanded='true'] .open {
+    display: none;
+  }
+
+  .menu[aria-expanded='true'] .close {
+    display: inline;
+  }
+
+  @media (max-width: 799px) {
+    .bar {
+      min-height: 60px;
+    }
+
+    .theme {
+      margin-left: 0;
+    }
+
+    /* Without JavaScript the links simply wrap below the name. */
+    nav {
+      order: 3;
+      width: 100%;
+      padding-bottom: 10px;
+    }
+
+    :global(.js) .menu {
+      display: inline-flex;
+      gap: 8px;
+      padding-inline: 10px;
+      font-size: 0.86rem;
+    }
+
+    :global(.js) nav {
+      display: none;
+      flex-direction: column;
+      padding-block: 4px 16px;
+    }
+
+    :global(.js) nav.is-open {
+      display: flex;
+    }
+
+    :global(.js) nav a {
+      padding-block: 11px;
+      border-top: 1px solid var(--rule);
+      font-size: 1rem;
+      text-underline-offset: 0.35em;
+    }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const theme = document.querySelector<HTMLButtonElement>('.theme');
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
+  const describe = () =>
+    theme?.setAttribute('aria-label', `Switch to ${isDark() ? 'light' : 'dark'} theme`);
+
+  theme?.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Storage can be unavailable; the choice then lasts for this page only.
+    }
+    describe();
+  });
+  system.addEventListener('change', describe);
+  describe();
+
+  const menu = document.querySelector<HTMLButtonElement>('.menu');
+  const links = document.querySelector<HTMLElement>('#site-nav');
+  const setMenu = (open: boolean) => {
+    menu?.setAttribute('aria-expanded', String(open));
+    links?.classList.toggle('is-open', open);
+  };
+  menu?.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  links?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+</script>
