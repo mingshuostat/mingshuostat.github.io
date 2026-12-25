@@ -4,8 +4,8 @@ export const site = {
   url: 'https://mingshuostat.github.io/',
   description:
     'Mingshuo Liu is a Stanford postdoctoral scholar working on scientific knowledge graphs, higher education, and autonomous research.',
-  /** OWNER TO FILL IN: public contact address. Email links stay hidden while this is empty. */
-  email: '',
+  /** Public contact address. Email links are hidden if this is empty. */
+  email: 'mingshuostat@gmail.com',
   googleSiteVerification: 'exn1jIKXRvOFve7C4okBmcTUWaTHagAgCEiXd061x5c',
   statement: 'I am interested in the organization, evolution, and creation of human knowledge.',
 };

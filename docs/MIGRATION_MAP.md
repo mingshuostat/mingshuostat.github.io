@@ -45,7 +45,7 @@ lightly reworded, in Background.
 
 | Old path | New behavior |
 |---|---|
-| `/images/photograph/*` (6 originals) | Same URLs, byte-identical |
+| `/images/photograph/*` (6 originals) | Same URLs. GPS location removed from `star1.JPG` and `star2.JPG` without re-encoding; the other four are byte-identical |
 | `/images/profile.png`, `/images/profile-2026-12.png`, `/profile.png` | Same URLs |
 | Google Search Console tag | Kept on the homepage |
 

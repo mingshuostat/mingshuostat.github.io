@@ -86,6 +86,20 @@ for (const image of images)
   if ((await sharp(dist + image).metadata()).exif)
     problems.push(`${image}: contains EXIF metadata`);
 
+// Published originals keep their camera data, but must not carry a GPS block (Exif tag 0x8825).
+const hasGps = (exif) => {
+  const tiff = exif.subarray(exif.toString('latin1', 0, 4) === 'Exif' ? 6 : 0);
+  const little = tiff.toString('latin1', 0, 2) === 'II';
+  const u16 = (at) => (little ? tiff.readUInt16LE(at) : tiff.readUInt16BE(at));
+  const start = little ? tiff.readUInt32LE(4) : tiff.readUInt32BE(4);
+  return Array.from({ length: u16(start) }, (_, i) => u16(start + 2 + 12 * i)).includes(0x8825);
+};
+for (const file of files) {
+  if (!file.startsWith('/images/') || !/\.(jpe?g|png)$/i.test(file)) continue;
+  const { exif } = await sharp(dist + file).metadata();
+  if (exif && hasGps(exif)) problems.push(`${file}: contains GPS location`);
+}
+
 console.log(
   `${pages.length} pages, ${checked} internal references, ${legacy.length} legacy URLs, ${images.length} processed images`,
 );
