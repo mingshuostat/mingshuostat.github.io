@@ -12,7 +12,7 @@ export const site = {
 
 /**
  * Shown in the homepage introduction.
- * OWNER APPROVAL NEEDED before release: the "Co-founder" line is preview wording.
+ * The "Co-founder" line was approved for public use by the owner on 2026-12-25.
  * It is deliberately left out of page metadata and structured data.
  */
 export const affiliations = [

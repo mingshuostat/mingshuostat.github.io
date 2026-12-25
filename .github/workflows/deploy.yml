@@ -1,5 +1,3 @@
-# EXAMPLE ONLY. GitHub ignores this file here. At release time, after the owner
-# approves, copy it to .github/workflows/deploy.yml. See DEPLOYMENT_AND_ROLLBACK.md.
 name: Deploy site
 on:
   push:

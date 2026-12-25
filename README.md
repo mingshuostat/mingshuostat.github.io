@@ -38,7 +38,7 @@ npm run preview      # serve dist/
 
 ## More
 
-- `docs/REDESIGN_HANDOFF.md`: status, decisions and what needs the owner's approval
+- `docs/REDESIGN_HANDOFF.md`: status and decisions
 - `docs/MIGRATION_MAP.md`: where every old URL and file went
 - `docs/DEPLOYMENT_AND_ROLLBACK.md`: how to release, and how to go back
 

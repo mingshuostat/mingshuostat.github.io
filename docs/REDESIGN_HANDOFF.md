@@ -1,18 +1,24 @@
 # Redesign handoff (2026-12-25)
 
-**Status:** ready for owner review. Not deployed, not merged, and Pages settings unchanged.
+**Status:** approved for release by the owner on 2026-12-25. Release steps and the resulting state are
+in `docs/DEPLOYMENT_AND_ROLLBACK.md`.
 
-## Needs the owner
+## Owner decisions (2026-12-25)
+
+| Item | Decision |
+|---|---|
+| Contact email | `mingshuostat@gmail.com`, set in `src/data/site.ts` |
+| "Co-founder of EulerVertex" | Approved for public use. It is left out of search metadata |
+| Knowledge graph images | The owner confirmed that the company agreed to their use on this site, including `public/og.jpg` |
+| Location data in two photos | Removed from `star1.JPG` and `star2.JPG` without changing the pictures. Older copies with GPS remain in git history, including `legacy-website` and the backup tag |
+| Repository visibility | Stays public. Pages on a private repository needs a paid GitHub plan (or the free education benefit) |
+
+## Still open, optional
 
 | Item | Why |
 |---|---|
-| **Contact email** | `email` in `src/data/site.ts` is empty, so the Email links are hidden. A privacy guard stopped the assistant from writing the address. Type it between the quotes and rebuild |
-| **"Co-founder of EulerVertex"** | Preview wording. Approve or edit it in `affiliations`, `src/data/site.ts`. It is left out of search metadata |
-| **Knowledge graph images** | Screenshots of the public graph page. EulerVertex's terms say the graph belongs to Mathhead, Inc. and do not grant public reuse, so company permission (or an official export) is needed. Also used in the social preview image, `public/og.jpg` |
-| **Location data in two photos** | `star1.JPG` and `star2.JPG` contain GPS coordinates. They are already public on the live site. The originals were kept unchanged; every new display copy is clean. Decide whether to strip the originals |
-| **CV** | No real CV exists in the repository, so there is no CV link |
-| **One paper title** | arXiv 2409.07745 is now titled "Generalized Independence Test"; the site keeps "Generalized Independence Test for Modern Data" |
-| **Release** | Needs separate, explicit approval |
+| CV | No real CV exists in the repository, so there is no CV link |
+| One paper title | arXiv 2409.07745 is now titled "Generalized Independence Test"; the site keeps "Generalized Independence Test for Modern Data" |
 
 ## Repository
 
@@ -78,11 +84,6 @@ Code to "start the website preview", or run `npm run preview -- --port 4322`. Sc
 |---|---|---|
 | Portrait | `images/profile-2026-12.png`, current site | Already public |
 | Six photographs | `images/photograph/`, current site | Already public |
-| Graph, whole and close-up | Screenshots of eulervertex.com/knowledge-graph, 2026-12-25; page controls hidden, colors unchanged | **Needs company permission** |
+| Graph, whole and close-up | Screenshots of eulervertex.com/knowledge-graph, 2026-12-25; page controls hidden, colors unchanged | Company agreed, as confirmed by the owner |
 | Icons | "ML" monogram drawn for this site | Own work |
 | Fonts | Fontsource packages | SIL OFL 1.1 |
-
-## Next step
-
-Review the preview and settle the items at the top. After approval, follow
-`docs/DEPLOYMENT_AND_ROLLBACK.md`.
