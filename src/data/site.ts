@@ -26,18 +26,20 @@ export interface NavLink {
 }
 
 const emailLink: NavLink[] = site.email ? [{ label: 'Email', url: `mailto:${site.email}` }] : [];
+const linkedInLink: NavLink = {
+  label: 'LinkedIn',
+  url: 'https://www.linkedin.com/in/stat-mingshuo/',
+};
 
 /** Homepage utility links. Add `{ label: 'CV', url: '/files/…pdf' }` once a current CV exists. */
 export const profileLinks: NavLink[] = [
   ...emailLink,
   { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=r6Ui9qoAAAAJ' },
   { label: 'GitHub', url: 'https://github.com/mingshuostat' },
+  linkedInLink,
 ];
 
-export const footerLinks: NavLink[] = [
-  ...emailLink,
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/stat-mingshuo' },
-];
+export const footerLinks: NavLink[] = [...emailLink, linkedInLink];
 
 export const nav = [
   { label: 'Research', href: '/research/' },

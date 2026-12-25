@@ -51,7 +51,7 @@ Differences from the specification:
 - The gallery is one sequence, not three groups, because six photos made uneven groups.
 - The fourth Research heading reads "Statistical Research", one of the two names offered.
 - No figure from the SEEK-MATH paper; one can be added if the coauthors agree.
-- LinkedIn, which the old site linked, is in the footer.
+- LinkedIn, which the old site linked, is in the homepage introduction and the footer.
 - Research adds two short factual notes: the EulerVertex graph and SEEK are not one system, and the
   RH Translation texts are not refereed (as its README says).
 
