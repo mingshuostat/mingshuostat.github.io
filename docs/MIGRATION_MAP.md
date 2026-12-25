@@ -38,7 +38,8 @@ refresh and a visible link.
 Order is now most recent first. The MATES and WISE entries also link to their existing R packages.
 
 Homepage text not carried over: the earlier research-interests paragraphs (survival analysis,
-transfer learning, synthetic populations, Math Engineering) and the acknowledgment of Doudou Zhou.
+transfer learning, synthetic populations, Math Engineering). The acknowledgment of Doudou Zhou is kept,
+lightly reworded, in Background.
 
 ## Files
 

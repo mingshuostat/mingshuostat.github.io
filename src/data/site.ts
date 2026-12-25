@@ -54,5 +54,6 @@ export const links = {
   rhTranslation: 'https://github.com/EulerVertex-opensource/SEEK-Riemann-Hypothesis',
   luTian: 'https://statistics.stanford.edu/people/lu-tian',
   haoChen: 'https://anson.ucdavis.edu/~haochen/index.html',
+  doudouZhou: 'https://doudouzhou.github.io/',
   milesLopes: 'https://anson.ucdavis.edu/~melopes/',
 };
