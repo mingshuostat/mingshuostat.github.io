@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import type { Photo } from '../data/photos';
+
+interface Props {
+  photos: Photo[];
+  /** Link each photo to its full-size original (gallery) or to one page (teaser). */
+  href?: string;
+  class?: string;
+}
+
+const { photos, href, class: className } = Astro.props;
+---
+
+<div class:list={['photo-row', className]}>
+  {
+    photos.map((photo) => {
+      const ratio = photo.image.width / photo.image.height;
+      return (
+        <a
+          href={href ?? photo.original}
+          class:list={{ portrait: ratio < 1 }}
+          style={`--ratio:${ratio.toFixed(4)};aspect-ratio:${ratio.toFixed(4)}`}
+          data-photo={href ? undefined : ''}
+        >
+          <Image
+            src={photo.image}
+            alt={photo.alt}
+            widths={ratio < 1 ? [360, 640, 960] : [480, 800, 1200]}
+            sizes={ratio < 1 ? '(min-width: 700px) 300px, 50vw' : '(min-width: 700px) 580px, 95vw'}
+            quality={78}
+            loading="lazy"
+          />
+        </a>
+      );
+    })
+  }
+</div>

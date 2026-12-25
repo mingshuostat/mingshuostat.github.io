@@ -1,0 +1,41 @@
+---
+import { footerLinks, site } from '../data/site';
+---
+
+<footer>
+  <div class="wrap row">
+    <p>© {new Date().getFullYear()} {site.name}</p>
+    <p class="links">
+      {footerLinks.map((link) => <a href={link.url}>{link.label}</a>)}
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 28px 36px;
+  }
+
+  p + p {
+    margin: 0;
+  }
+
+  .links {
+    display: flex;
+    gap: 20px;
+  }
+
+  a {
+    color: inherit;
+  }
+</style>

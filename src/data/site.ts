@@ -1,0 +1,59 @@
+/** Identity, contact and navigation. Edit here; every page picks up the change. */
+export const site = {
+  name: 'Mingshuo Liu',
+  url: 'https://mingshuostat.github.io/',
+  description:
+    'Mingshuo Liu is a Stanford postdoctoral scholar working on scientific knowledge graphs, higher education, and autonomous research.',
+  /** Public contact address. Email links are hidden if this is empty. */
+  email: 'mingshuostat@gmail.com',
+  googleSiteVerification: 'exn1jIKXRvOFve7C4okBmcTUWaTHagAgCEiXd061x5c',
+  statement: 'I am interested in the organization, evolution, and creation of human knowledge.',
+};
+
+/**
+ * Shown in the homepage introduction.
+ * The "Co-founder" line was approved for public use by the owner on 2026-12-25.
+ * It is deliberately left out of page metadata and structured data.
+ */
+export const affiliations = [
+  { role: 'Postdoctoral Scholar at', org: 'Stanford University', url: 'https://www.stanford.edu/' },
+  { role: 'Co-founder of', org: 'EulerVertex', url: 'https://www.eulervertex.com/' },
+];
+
+export interface NavLink {
+  label: string;
+  url: string;
+}
+
+const emailLink: NavLink[] = site.email ? [{ label: 'Email', url: `mailto:${site.email}` }] : [];
+
+/** Homepage utility links. Add `{ label: 'CV', url: '/files/…pdf' }` once a current CV exists. */
+export const profileLinks: NavLink[] = [
+  ...emailLink,
+  { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=r6Ui9qoAAAAJ' },
+  { label: 'GitHub', url: 'https://github.com/mingshuostat' },
+];
+
+export const footerLinks: NavLink[] = [
+  ...emailLink,
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/stat-mingshuo' },
+];
+
+export const nav = [
+  { label: 'Research', href: '/research/' },
+  { label: 'Publications', href: '/publications/' },
+  { label: 'Awards and Service', href: '/awards/' },
+  { label: 'Follow My Lens', href: '/photograph/' },
+];
+
+export const links = {
+  eulerVertex: 'https://www.eulervertex.com/',
+  knowledgeGraph: 'https://www.eulervertex.com/knowledge-graph',
+  seekPaper: 'https://arxiv.org/abs/2612.16233',
+  seekRepo: 'https://github.com/EulerVertex-opensource/SEEK',
+  rhTranslation: 'https://github.com/EulerVertex-opensource/SEEK-Riemann-Hypothesis',
+  luTian: 'https://statistics.stanford.edu/people/lu-tian',
+  haoChen: 'https://anson.ucdavis.edu/~haochen/index.html',
+  doudouZhou: 'https://doudouzhou.github.io/',
+  milesLopes: 'https://anson.ucdavis.edu/~melopes/',
+};

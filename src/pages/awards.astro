@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { awards, reviewing, talks, teaching } from '../data/academic';
+---
+
+<BaseLayout
+  title="Awards and Service"
+  description="Honors, professional service, invited and conference talks, and teaching by Mingshuo Liu."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Awards and Service</h1>
+    </header>
+
+    <section class="section split" id="awards">
+      <h2>Honors &amp; Awards</h2>
+      <ul class="plain-list rows" role="list">
+        {
+          awards.map((award) => (
+            <li>
+              <div>
+                <p class="title">{award.title}</p>
+                <p class="detail">{award.detail}</p>
+              </div>
+              <p class="date">{award.date}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section split" id="service">
+      <h2>Professional Service</h2>
+      <div>
+        <h3>Reviewer</h3>
+        <ul class="plain-list reviewing" role="list">
+          {reviewing.map((journal) => <li>{journal}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section split" id="talks">
+      <h2>Invited &amp; Conference Talks</h2>
+      <ul class="plain-list talks" role="list">
+        {
+          talks.map((talk) => (
+            <li>
+              <h3>{talk.title}</h3>
+              <ul class="plain-list rows compact" role="list">
+                {talk.venues.map((venue) => (
+                  <li>
+                    <p>
+                      {venue.event}, {venue.place}
+                    </p>
+                    <p class="date">{venue.date}</p>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section split" id="teaching">
+      <h2>Teaching</h2>
+      <div>
+        <p>{teaching.role}</p>
+        {
+          teaching.groups.map((group) => (
+            <Fragment>
+              <h3 class="level">{group.level}</h3>
+              <dl>
+                {group.courses.map(([code, name]) => (
+                  <div>
+                    <dt>{code}</dt>
+                    <dd>{name}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Fragment>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  p + p {
+    margin-top: 0;
+  }
+
+  .rows > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 32px;
+  }
+
+  .rows > li + li {
+    margin-top: 18px;
+  }
+
+  .title {
+    font-weight: 560;
+  }
+
+  .detail {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .date {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 600px) {
+    .rows > li {
+      flex-wrap: nowrap;
+    }
+
+    .date {
+      flex: none;
+    }
+  }
+
+  .reviewing {
+    margin-top: 8px;
+  }
+
+  .talks > li + li {
+    margin-top: 30px;
+  }
+
+  .compact {
+    margin-top: 6px;
+    font-size: 0.94rem;
+  }
+
+  .compact > li + li {
+    margin-top: 6px;
+  }
+
+  .level {
+    margin-top: 26px;
+  }
+
+  dl {
+    margin: 10px 0 0;
+    font-size: 0.96rem;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 6.2em minmax(0, 1fr);
+    padding-block: 4px;
+  }
+
+  dt {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  dd {
+    margin: 0;
+  }
+</style>

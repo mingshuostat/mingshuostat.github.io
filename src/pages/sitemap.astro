@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { nav } from '../data/site';
+
+const pages = [{ label: 'Home', href: '/' }, ...nav];
+---
+
+<BaseLayout title="Sitemap" description="All pages on Mingshuo Liu's website.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Sitemap</h1>
+      <ul class="plain-list">
+        {
+          pages.map((page) => (
+            <li>
+              <a href={page.href}>{page.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+  </div>
+</BaseLayout>
+
+<style>
+  ul {
+    margin-top: 24px;
+  }
+
+  li {
+    padding-block: 4px;
+  }
+</style>
