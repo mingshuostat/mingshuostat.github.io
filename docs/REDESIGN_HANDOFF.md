@@ -18,15 +18,15 @@
 
 | | |
 |---|---|
-| Redesign | branch `website-redesign`, **local only**; not pushed because the repository is public and the title and images are unapproved |
+| Redesign | branch `website-redesign`, pushed to GitHub for review at the owner's request; not merged and not deployed |
 | Original commit | `318120542578a92fe922ed3085bd1391f79d7100` |
 | Backups | branch `legacy-website` and tag `v1-before-redesign`, both **pushed to GitHub** and pointing to that commit |
 | Production | `main` unchanged; Pages source confirmed as `main` `/`, Jekyll |
-| Working folder | `mingshuostat-website-redesign`, a git worktree of `personalpage.github.io` |
+| Working folder | `~/Developer/mingshuostat.github.io`, a complete clone outside iCloud |
 
 The older `personalpage.github.io` checkout is on `main` but behind GitHub; it had no uncommitted
-work and was left as it was. Both folders appear to be in iCloud, which had offloaded some git files;
-that makes git slow at times.
+work and was left as it was. It is in iCloud, which offloads git files and makes git stall there; use
+the `~/Developer` folder instead.
 
 ## Design and technical decisions
 
@@ -63,9 +63,8 @@ Differences from the specification:
 | Lighthouse accessibility, best practices, SEO | 100 on all three |
 | External links | All respond, except that Taylor & Francis and LinkedIn block automated checks. The journal DOI was confirmed through Crossref |
 
-Not tested: Firefox, Safari itself (WebKit is its engine), physical phones, and the GitHub Actions
-workflows, which have not run because the branch is not pushed. After these runs, only this document
-changed.
+Not tested: Firefox, Safari itself (WebKit is its engine), physical phones, and the example deploy
+workflow.
 
 ## Preview
 
