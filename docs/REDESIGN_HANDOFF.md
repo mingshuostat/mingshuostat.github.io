@@ -1,7 +1,7 @@
 # Redesign handoff (2026-12-25)
 
-**Status:** approved for release by the owner on 2026-12-25. Release steps and the resulting state are
-in `docs/DEPLOYMENT_AND_ROLLBACK.md`.
+**Status:** released on 2026-12-25 with the owner's approval. Deployment and rollback are described in
+`docs/DEPLOYMENT_AND_ROLLBACK.md`.
 
 ## Owner decisions (2026-12-25)
 
@@ -24,10 +24,10 @@ in `docs/DEPLOYMENT_AND_ROLLBACK.md`.
 
 | | |
 |---|---|
-| Redesign | branch `website-redesign`, pushed to GitHub for review at the owner's request; not merged and not deployed |
+| Redesign | branch `website-redesign`, merged into `main` as `40e6eb0` and deployed |
 | Original commit | `318120542578a92fe922ed3085bd1391f79d7100` |
 | Backups | branch `legacy-website` and tag `v1-before-redesign`, both **pushed to GitHub** and pointing to that commit |
-| Production | `main` unchanged; Pages source confirmed as `main` `/`, Jekyll |
+| Production | `main`, deployed by GitHub Actions |
 | Working folder | `~/Developer/mingshuostat.github.io`, a complete clone outside iCloud |
 
 The older `personalpage.github.io` checkout is on `main` but behind GitHub; it had no uncommitted
@@ -69,8 +69,7 @@ Differences from the specification:
 | Lighthouse accessibility, best practices, SEO | 100 on all three |
 | External links | All respond, except that Taylor & Francis and LinkedIn block automated checks. The journal DOI was confirmed through Crossref |
 
-Not tested: Firefox, Safari itself (WebKit is its engine), physical phones, and the example deploy
-workflow.
+Not tested: Firefox, Safari itself (WebKit is its engine), and physical phones.
 
 ## Preview
 
