@@ -12,12 +12,7 @@
 | Knowledge graph images | The owner confirmed that the company agreed to their use on this site, including `public/og.jpg` |
 | Location data in two photos | Removed from `star1.JPG` and `star2.JPG` without changing the pictures. Older copies with GPS remain in git history, including `legacy-website` and the backup tag |
 | Repository visibility | Stays public. Pages on a private repository needs a paid GitHub plan (or the free education benefit) |
-
-## Still open, optional
-
-| Item | Why |
-|---|---|
-| CV | No real CV exists in the repository, so there is no CV link |
+| CV | Not added, by decision of the owner on 2026-12-26 |
 
 ## Repository
 
