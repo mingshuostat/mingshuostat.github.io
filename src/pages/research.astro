@@ -81,23 +81,37 @@ const selected = ['conditional-mean-independence', 'mates', 'robust-max'].map((i
         </p>
         <h3>SEEK-MATH: Engineering Long-Term Mathematical Research with Humans and AI</h3>
         <p>
-          SEEK-MATH is an open-source engineering pipeline for long-term mathematical research. It
-          keeps claims, definitions, assumptions, and proof attempts as separate, versioned objects
-          with explicit links between them, so that work can be checked and revised one step at a
-          time. The paper describes the system and its use in two extended projects. Broader
-          autonomous discovery across the sciences remains a long-term ambition.
+          SEEK, the Science Exploration Engine Kernel, applies engineering practice to long-term
+          research by humans and AI agents. SEEK-MATH is its current implementation for mathematics:
+          an open-source engineering pipeline for long-term mathematical research.
+        </p>
+        <p>
+          It keeps claims, definitions, assumptions, and proof attempts as separate, versioned
+          objects with typed dependencies, so that work can be checked and revised one step at a
+          time, and a change can be traced to the results that rely on it. Researchers set the goals
+          and decide what is accepted; passing a check records a review and does not guarantee that
+          a result is correct.
+        </p>
+        <p>
+          The paper describes the system and its use in two extended projects. Broader autonomous
+          discovery across the sciences remains a long-term ambition.
         </p>
         <ul class="link-row">
           <li><a class="arrow-link" href={links.seekPaper}>Read the paper<Arrow /></a></li>
           <li><a class="arrow-link" href={links.seekRepo}>SEEK on GitHub<Arrow /></a></li>
         </ul>
-        <h3>RH Translation</h3>
+        <h3>Riemann Hypothesis: Lean-to-Natural-Language Exposition</h3>
         <p>
-          A SEEK-MATH project translating a Lean formalization into a natural-language exposition.
-          It is a work of translation and explanation, and its texts have not been refereed.
+          This project uses SEEK-MATH to translate an existing Lean formalization into
+          natural-language mathematics, with explanations and step-by-step checks. It is exposition,
+          not a new proof: the original proof is by Levent Alpöge, with Claude, and the Lean
+          version,{' '}
+          <a href={links.grhLean}>grh-lean</a>, was produced at Anthropic with Claude. Our texts are
+          AI-written and AI-checked, and have not been refereed.
         </p>
         <ul class="link-row">
-          <li><a class="arrow-link" href={links.rhTranslation}>View the project<Arrow /></a></li>
+          <li><a class="arrow-link" href={links.rhProject}>View the project<Arrow /></a></li>
+          <li><a class="arrow-link" href={links.rhGuide}>Reader’s guide (PDF)<Arrow /></a></li>
         </ul>
       </div>
     </section>
@@ -120,9 +134,9 @@ const selected = ['conditional-mean-independence', 'mates', 'robust-max'].map((i
       <h2>Statistical Research</h2>
       <div class="prose">
         <p>
-          My earlier and broader research spans nonparametric inference, graph-based methods,
-          high-dimensional statistics, robust inference, and machine learning. I am also interested
-          in statistical questions arising in modern AI systems.
+          My statistical research spans nonparametric inference, graph-based methods,
+          high-dimensional statistics, robust inference, and machine learning. I continue to work on
+          statistical questions arising in modern AI systems, including how they are evaluated.
         </p>
         <ul class="papers plain-list">
           {

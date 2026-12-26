@@ -35,7 +35,7 @@ refresh and a visible link.
 | Courses | `_pages/teaching.md` | same | 11 → 11 |
 | Photographs | `_pages/photograph.md` | `src/data/photos.ts` | 6 → 6 |
 
-Order is now most recent first. The MATES and WISE entries also link to their existing R packages.
+Order is now most recent first. Later corrections are listed in `REDESIGN_HANDOFF.md`. The MATES and WISE entries also link to their existing R packages.
 
 Homepage text not carried over: the earlier research-interests paragraphs (survival analysis,
 transfer learning, synthetic populations, Math Engineering). The acknowledgment of Doudou Zhou is kept,

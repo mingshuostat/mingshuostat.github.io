@@ -7,7 +7,9 @@ export const site = {
   /** Public contact address. Email links are hidden if this is empty. */
   email: 'mingshuostat@gmail.com',
   googleSiteVerification: 'exn1jIKXRvOFve7C4okBmcTUWaTHagAgCEiXd061x5c',
-  statement: 'I am interested in the organization, evolution, and creation of human knowledge.',
+  /** Mission statement, worded by the owner. Do not paraphrase. */
+  statement:
+    'My goal is to build the infrastructure for the future of science: organizing humanity’s scientific knowledge and developing autonomous agents for long-horizon scientific research.',
 };
 
 /**
@@ -16,7 +18,11 @@ export const site = {
  * It is deliberately left out of page metadata and structured data.
  */
 export const affiliations = [
-  { role: 'Postdoctoral Scholar at', org: 'Stanford University', url: 'https://www.stanford.edu/' },
+  {
+    role: 'Postdoctoral Scholar at',
+    org: 'Stanford University',
+    url: 'https://profiles.stanford.edu/mingshuo-liu',
+  },
   { role: 'Co-founder of', org: 'EulerVertex', url: 'https://www.eulervertex.com/' },
 ];
 
@@ -53,7 +59,10 @@ export const links = {
   knowledgeGraph: 'https://www.eulervertex.com/knowledge-graph',
   seekPaper: 'https://arxiv.org/abs/2612.16233',
   seekRepo: 'https://github.com/EulerVertex-opensource/SEEK',
-  rhTranslation: 'https://github.com/EulerVertex-opensource/SEEK-Riemann-Hypothesis',
+  rhProject: 'https://github.com/EulerVertex-opensource/SEEK-Riemann-Hypothesis',
+  rhGuide:
+    'https://github.com/EulerVertex-opensource/SEEK-Riemann-Hypothesis/blob/main/exposition-from-lean/main_guide.pdf',
+  grhLean: 'https://github.com/lsernau/grh-lean',
   luTian: 'https://statistics.stanford.edu/people/lu-tian',
   haoChen: 'https://anson.ucdavis.edu/~haochen/index.html',
   doudouZhou: 'https://doudouzhou.github.io/',

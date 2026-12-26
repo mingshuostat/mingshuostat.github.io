@@ -1,7 +1,8 @@
 /**
  * The single source of truth for publications and software.
- * Newest first within each group. `*` marks equal contribution or alphabetical
- * order, exactly as recorded on the original site; never infer it.
+ * Newest first within each group, by official publication or acceptance date.
+ * `*` marks equal contribution or alphabetical order, exactly as recorded on the
+ * original site; never infer it.
  */
 export interface Author {
   name: string;
@@ -33,13 +34,28 @@ const github = (label: string, repo: string) => ({ label, url: `https://github.c
 
 export const publications: Publication[] = [
   {
+    id: 'mates',
+    title: 'MATES: Multi-view Aggregated Two-Sample Test',
+    authors: [a('Cai, Z.', '*'), a('Fei, W.', '*'), me('*'), a('Zhou, D.', '*')],
+    year: 2026,
+    status: 'published',
+    venue: 'Journal of the American Statistical Association',
+    links: [
+      {
+        label: 'Paper',
+        url: 'https://www.tandfonline.com/doi/full/10.1080/01621459.2026.2776109',
+      },
+      cran('R Package', 'MATES'),
+    ],
+  },
+  {
     id: 'robust-max',
     title: 'Robust Max Statistics for High-Dimensional Inference',
     authors: [me(), a('Lopes, M.E.')],
     status: 'accepted',
     venue: 'Statistica Sinica',
     note: 'to appear, 2026+',
-    links: [arxiv('2409.16683')],
+    links: [{ label: 'Paper', url: 'https://doi.org/10.5705/ss.202025.0036' }, arxiv('2409.16683')],
   },
   {
     id: 'single-index-bandits',
@@ -55,24 +71,14 @@ export const publications: Publication[] = [
       a('Li, Y.'),
     ],
     year: 2026,
-    status: 'accepted',
-    venue: 'ICLR',
-    note: 'accepted',
-    links: [arxiv('2506.12751')],
-  },
-  {
-    id: 'mates',
-    title: 'MATES: Multi-view Aggregated Two-Sample Test',
-    authors: [a('Cai, Z.', '*'), a('Fei, W.', '*'), me('*'), a('Zhou, D.', '*')],
-    year: 2026,
     status: 'published',
-    venue: 'Journal of the American Statistical Association',
+    venue: 'ICLR',
     links: [
       {
         label: 'Paper',
-        url: 'https://www.tandfonline.com/doi/full/10.1080/01621459.2026.2776109',
+        url: 'https://proceedings.iclr.cc/paper_files/paper/2026/hash/12da92b7c64176eb6eb6ad0ae31554fd-Abstract-Conference.html',
       },
-      cran('R Package', 'MATES'),
+      arxiv('2506.12751'),
     ],
   },
   {
@@ -142,7 +148,7 @@ export const publications: Publication[] = [
   },
   {
     id: 'generalized-independence',
-    title: 'Generalized Independence Test for Modern Data',
+    title: 'Generalized Independence Test',
     authors: [me('*'), a('Zhou, D.', '*'), a('Chen, H.')],
     year: 2024,
     status: 'preprint',
@@ -162,21 +168,20 @@ export const software: Software[] = [
     name: 'SEEK',
     kind: 'Research software',
     description:
-      'An open-source framework for long-term mathematical research by humans and AI agents.',
+      'The Science Exploration Engine Kernel and SEEK-MATH, its current implementation for mathematics: an open-source engineering pipeline for long-term mathematical research.',
     link: github('Code', 'EulerVertex-opensource/SEEK'),
   },
   {
-    name: 'RH Translation',
+    name: 'Riemann Hypothesis: Lean-to-Natural-Language Exposition',
     kind: 'Research project',
     description:
-      'A SEEK-MATH project translating a Lean formalization into a natural-language exposition.',
+      'A SEEK-MATH project translating an existing Lean formalization into natural-language mathematics. It is exposition, not a new proof, and has not been refereed.',
     link: github('Project', 'EulerVertex-opensource/SEEK-Riemann-Hypothesis'),
   },
   {
     name: 'SimIndep',
     kind: 'R package',
-    description:
-      'Implements the Weighted Information Similarity Aggregation (WISE) test for detecting serial dependence.',
+    description: 'Implements the WISE test for detecting serial dependence.',
     link: cran('CRAN', 'SimIndep'),
   },
   {

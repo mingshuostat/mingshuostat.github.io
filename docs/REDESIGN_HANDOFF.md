@@ -18,7 +18,6 @@
 | Item | Why |
 |---|---|
 | CV | No real CV exists in the repository, so there is no CV link |
-| One paper title | arXiv 2409.07745 is now titled "Generalized Independence Test"; the site keeps "Generalized Independence Test for Modern Data" |
 
 ## Repository
 
@@ -53,7 +52,7 @@ Differences from the specification:
 - No figure from the SEEK-MATH paper; one can be added if the coauthors agree.
 - LinkedIn, which the old site linked, is in the homepage introduction and the footer.
 - Research adds two short factual notes: the EulerVertex graph and SEEK are not one system, and the
-  RH Translation texts are not refereed (as its README says).
+  Riemann Hypothesis texts are exposition, not a new proof, and are not refereed (as the README says).
 
 ## Test results (production build)
 
@@ -86,3 +85,21 @@ Code to "start the website preview", or run `npm run preview -- --port 4322`. Sc
 | Graph, whole and close-up | Screenshots of eulervertex.com/knowledge-graph, 2026-12-25; page controls hidden, colors unchanged | Company agreed, as confirmed by the owner |
 | Icons | "ML" monogram drawn for this site | Own work |
 | Fonts | Fontsource packages | SIL OFL 1.1 |
+
+## Content refinement (2026-12-26)
+
+A review of the text, records and external links against official sources. No redesign.
+
+- **Homepage:** mission statement supplied by the owner; Vision rewritten as a long-term goal; the
+  Stanford link goes to the owner's Stanford profile.
+- **Terms:** SEEK is the Science Exploration Engine Kernel; SEEK-MATH is its current implementation
+  for mathematics, described as an engineering pipeline.
+- **Papers:** arXiv 2409.07745 now has its current title, "Generalized Independence Test" (talks keep
+  the title used at the time). The ICLR 2026 paper is marked as published and links to the ICLR
+  proceedings; OpenReview asks visitors to pass a check first.
+  The Statistica Sinica paper links to the journal's accepted version; its volume and pages are not
+  assigned yet, and the "2029" date in Crossref is a placeholder.
+- **MATES has no arXiv link on purpose:** arXiv 2412.16684 lists three authors, without the owner,
+  while the journal version lists four.
+- **External links:** `npm run audit:external` prints a report. It is run by hand and never blocks a
+  deployment. LinkedIn and Taylor & Francis refuse automated requests.

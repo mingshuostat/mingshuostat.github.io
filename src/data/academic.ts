@@ -7,7 +7,7 @@ export const awards = [
   },
   { title: 'Peter Hall Graduate Student Research Award', detail: 'UC Davis', date: 'May 2025' },
   {
-    title: 'ICSA Student Paper Honorable Mentions',
+    title: 'ICSA Student Paper Award, Honorable Mention',
     detail: '2025 ICSA Applied Statistics Symposium',
     date: 'May 2025',
   },
@@ -40,11 +40,11 @@ const jsm = 'Joint Statistical Meetings (JSM)';
 export const talks = [
   {
     title: 'A Goodness-of-Fit Test for Independent Component Models in High Dimensions',
-    venues: [{ event: jsm, place: 'Boston, MA', date: 'Aug 2026' }],
+    venues: [{ event: jsm, place: 'Boston, MA', date: 'August 2026' }],
   },
   {
-    title: 'Adaptive Two-Sample Test Using Graph-based Method',
-    venues: [{ event: jsm, place: 'Nashville, TN', date: 'Aug 2025' }],
+    title: 'Adaptive Two-Sample Test Using Graph-Based Method',
+    venues: [{ event: jsm, place: 'Nashville, TN', date: 'August 2025' }],
   },
   {
     title: 'Generalized Independence Test for Modern Data',
@@ -52,15 +52,15 @@ export const talks = [
       {
         event: 'The 3rd Joint Conference on Statistics and Data Science in China',
         place: 'Hangzhou, China',
-        date: 'Jul 2025',
+        date: 'July 2025',
       },
-      { event: 'ICSA China Conference', place: 'Zhuhai, China', date: 'Jun 2025' },
+      { event: 'ICSA China Conference', place: 'Zhuhai, China', date: 'June 2025' },
       {
         event: 'ICSA Applied Statistics Symposium',
-        place: 'Storrs, Connecticut',
-        date: 'Jun 2025',
+        place: 'Storrs, CT',
+        date: 'June 2025',
       },
-      { event: jsm, place: 'Portland, OR', date: 'Aug 2024' },
+      { event: jsm, place: 'Portland, OR', date: 'August 2024' },
     ],
   },
   {
@@ -69,13 +69,13 @@ export const talks = [
       {
         event: 'Southern University of Science and Technology (SUSTech)',
         place: 'Shenzhen, China',
-        date: 'Jun 2024',
+        date: 'June 2024',
       },
     ],
   },
   {
-    title: 'Graph-based Methods on High-dimensional Missing Data Change-point Detection',
-    venues: [{ event: jsm, place: 'Toronto, Canada', date: 'Aug 2023' }],
+    title: 'Graph-Based Methods on High-Dimensional Missing Data Change-Point Detection',
+    venues: [{ event: jsm, place: 'Toronto, Canada', date: 'August 2023' }],
   },
 ];
 

@@ -33,6 +33,7 @@ npm run dev          # local development
 npm run check        # type check
 npm run build        # write the site to dist/
 npm run audit:site   # links, anchors, legacy URLs, headings, image metadata
+npm run audit:external # report on external links; run by hand
 npm run preview      # serve dist/
 ```
 
